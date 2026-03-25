@@ -1,0 +1,355 @@
+.tips-app {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color: var(--color-text-primary);
+	background-color: var(--color-background);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== OPTIMIZACIONES DE RENDIMIENTO ===== */
+
+/* Optimizar transiciones y animaciones */
+.tip-card {
+	/* Usar will-change para elementos que se animan frecuentemente */
+	will-change: transform, opacity;
+	/* Activar aceleración de hardware */
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	/* Optimizar el repaint */
+	contain: layout style paint;
+}
+
+.tip-card:hover {
+	/* Usar transform en lugar de cambios de layout */
+	transform: translateZ(0) translateY(-4px);
+	/* Evitar cambios costosos de box-shadow durante hover */
+	box-shadow: var(--shadow-lg);
+}
+
+.filter-btn {
+	/* Preparar para animaciones de estado */
+	will-change: background-color, transform;
+	transform: translateZ(0);
+}
+
+/* Optimizar filtros */
+.tips-grid {
+	/* Contener el layout para mejorar rendimiento */
+	contain: layout;
+	/* Usar GPU para la grilla */
+	transform: translateZ(0);
+}
+
+/* Reducir el costo de re-renders */
+.tip-badge,
+.tip-title,
+.tip-description,
+.tip-impact {
+	/* Evitar cambios de layout innecesarios */
+	contain: layout style;
+}
+
+/* Desktop Warning */
+.desktop-warning {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+	color: white;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 2rem;
+	z-index: 9999;
+}
+
+.desktop-warning-content {
+	max-width: 500px;
+}
+
+.desktop-warning-icon {
+	font-size: 5rem;
+	margin-bottom: 1rem;
+}
+
+.desktop-warning h2 {
+	font-size: 2rem;
+	margin-bottom: 1rem;
+}
+
+.desktop-warning p {
+	font-size: 1.125rem;
+	opacity: 0.9;
+}
+
+@media (min-width: 769px) {
+	.desktop-warning {
+		display: flex;
+	}
+	.mobile-content {
+		display: none;
+	}
+}
+
+/* Navbar */
+.navbar {
+	background-color: white;
+	box-shadow: var(--shadow-sm);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.nav-container {
+	padding: var(--spacing-md) var(--spacing-lg);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--color-primary);
+	text-decoration: none;
+}
+
+/* Main Content */
+.tips-main {
+	min-height: calc(100vh - 73px);
+	background-color: var(--color-surface);
+	padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+}
+
+.page-header {
+	text-align: center;
+	margin-bottom: 40px;
+	padding: 30px 20px;
+	background: linear-gradient(135deg, #fef3c7, #fed7aa);
+	border-radius: 16px;
+}
+
+.page-header h1 {
+	font-size: 28px;
+	font-weight: 700;
+	color: #92400e;
+	margin-bottom: 12px;
+}
+
+.page-header p {
+	color: #a16207;
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+/* User Stats Card */
+.user-stats-card {
+	background: white;
+	border-radius: 12px;
+	padding: 20px;
+	margin-bottom: 32px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	border: 1px solid #e2e8f0;
+}
+
+.stat-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+.stat-item {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px;
+	border-radius: 8px;
+	background: #f8fafc;
+}
+
+.stat-item.alert {
+	background: linear-gradient(135deg, #fef2f2, #fee2e2);
+	border-left: 4px solid #ef4444;
+}
+
+.stat-item.success {
+	background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+	border-left: 4px solid #22c55e;
+}
+
+.stat-label {
+	font-size: 0.875rem;
+	color: #64748b;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.stat-value {
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: #059669;
+}
+
+.stat-message {
+	font-size: 0.9rem;
+	color: #475569;
+	line-height: 1.4;
+}
+
+.stat-message strong {
+	color: #1e293b;
+	font-weight: 600;
+}
+
+/* Filter Tabs */
+.filter-tabs {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 32px;
+	padding: 8px;
+	background: #f8fafc;
+	border-radius: 12px;
+	overflow-x: auto;
+}
+
+.filter-btn {
+	padding: 12px 20px;
+	border: none;
+	border-radius: 8px;
+	background: transparent;
+	color: #64748b;
+	font-weight: 600;
+	cursor: pointer;
+	/* Optimized transition - only properties that change */
+	transition: background-color 0.2s ease, color 0.2s ease;
+	white-space: nowrap;
+	/* Hardware acceleration */
+	will-change: background-color, color;
+	transform: translateZ(0);
+}
+
+.filter-btn:hover {
+	background: #e2e8f0;
+	color: #334155;
+}
+
+.filter-btn.active {
+	background: #06ac7a;
+	color: white;
+}
+
+/* Tips Grid */
+.tips-grid {
+	display: grid;
+	gap: 24px;
+	margin-top: 24px;
+}
+
+.tip-card {
+	background: white;
+	padding: 24px;
+	border-radius: 16px;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+	border-left: 4px solid #06ac7a;
+	/* Optimized transition - only transform and box-shadow */
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	/* Hardware acceleration */
+	will-change: transform;
+	transform: translateZ(0);
+}
+
+.tip-card:hover {
+	/* Use transform instead of layout changes */
+	transform: translateZ(0) translateY(-2px);
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.tip-category {
+	display: inline-block;
+	background: #ecfdf5;
+	color: #065f46;
+	padding: 4px 12px;
+	border-radius: 20px;
+	font-size: 12px;
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+
+.tip-title {
+	font-size: 18px;
+	font-weight: 600;
+	color: #1f2937;
+	margin-bottom: 12px;
+}
+
+.tip-description {
+	color: #6b7280;
+	line-height: 1.6;
+	margin-bottom: 16px;
+}
+
+.tip-impact {
+	background: #f0fdf4;
+	color: #166534;
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 14px;
+	display: inline-block;
+}
+
+/* Optimized fade-in animation for tips */
+@keyframes fadeInOptimized {
+	from {
+		opacity: 0;
+		transform: translateZ(0) translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateZ(0) translateY(0);
+	}
+}
+
+.fade-in {
+	animation: fadeInOptimized 0.2s ease-out;
+	/* Use transform3d for hardware acceleration */
+	animation-fill-mode: both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.page-header {
+		padding: 20px 16px;
+		margin-bottom: 24px;
+	}
+	
+	.page-header h1 {
+		font-size: 24px;
+	}
+	
+	.filter-tabs {
+		margin-bottom: 24px;
+	}
+	
+	.filter-btn {
+		padding: 10px 16px;
+		font-size: 14px;
+	}
+	
+	.tips-grid {
+		gap: 16px;
+	}
+	
+	.tip-card {
+		padding: 20px;
+	}
+}
+

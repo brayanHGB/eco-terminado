@@ -1,0 +1,321 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Evitar scroll anchoring problemático */
+    scroll-behavior: smooth;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    /* Deshabilitar scroll anchoring a nivel global */
+    overflow-anchor: none;
+}
+
+#root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+:root {
+    --color-primary: #059669;
+    --color-primary-dark: #047857;
+    --color-primary-light: #10b981;
+    --color-secondary: #0ea5e9;
+    --color-accent: #f59e0b;
+    --color-success: #22c55e;
+    --color-warning: #eab308;
+    --color-danger: #ef4444;
+    --color-background: #ffffff;
+    --color-surface: #f9fafb;
+    --color-surface-dark: #f3f4f6;
+    --color-text-primary: #111827;
+    --color-text-secondary: #6b7280;
+    --color-text-light: #9ca3af;
+    --color-border: #e5e7eb;
+    --color-border-dark: #d1d5db;
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-full: 9999px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --transition-fast: 150ms ease-in-out;
+    --transition-base: 200ms ease-in-out;
+    --transition-slow: 300ms ease-in-out;
+}
+
+body{
+    font-family: "Montserrat", sans-serif;
+    font-weight: bold;
+    font-style: normal;
+    padding-bottom: 80px; /* Espacio para la navegación inferior */
+    min-height: 100vh;
+    margin: 0; /* Asegurar que no hay margen del body */
+    overflow-x: hidden; /* Evitar scroll horizontal */
+}
+
+/* Ajuste de padding para desktop */
+@media (min-width: 769px) {
+  body {
+    padding-bottom: 100px; /* Más espacio en desktop */
+  }
+}
+
+h2{
+    font-weight: bold;
+}
+
+a{
+    text-decoration: none;
+}
+
+ul, li{
+    list-style: none;
+}
+
+/* Contenedor principal para todas las páginas */
+main, .page-container, .auth-container, .landing-app {
+  margin: 0; /* Eliminar márgenes por defecto */
+  min-height: calc(100vh - 120px); /* Altura total menos header (60px) y navigation (~60px) */
+  background-color: #f8fafc; /* Fondo suave */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ajuste específico para páginas con formularios */
+.auth-container {
+  padding: 0; /* Eliminar padding aquí, se maneja en form.css */
+  max-width: none; /* Permitir ancho completo */
+  margin: 0; /* Eliminar margen auto */
+  width: 100%;
+}
+
+/* Ajuste para páginas de contenido */
+.mobile-content, .page-content {
+  padding: 20px;
+  max-width: 430px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive para desktop */
+@media (min-width: 769px) {
+  .auth-container {
+    max-width: none; /* Ancho completo en desktop */
+    padding: 0; /* Sin padding, se maneja en form.css */
+    width: 100%;
+  }
+  
+  .mobile-content, .page-content {
+    max-width: none;
+    padding: 40px 5%;
+    width: 100%;
+    margin: 0;
+  }
+  
+  .landing-app {
+    background-color: white;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* Espaciado mejorado para secciones */
+section {
+  margin-bottom: 40px;
+  padding: 20px 0;
+}
+
+section:last-child {
+  margin-bottom: 60px;
+}
+
+/* Espaciado para títulos principales */
+h1, h2, h3 {
+  margin-bottom: 20px;
+}
+
+/* Espaciado para párrafos */
+p {
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* Mejor espaciado para botones */
+.authenticated-actions, .guest-actions {
+  gap: 20px !important;
+  margin-top: 32px !important;
+}
+
+.cta-primary, .cta-secondary {
+  margin: 8px !important;
+}
+
+/* Grid con mejor espaciado */
+.features-grid {
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.stats-grid-large {
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* Cards con mejor espaciado */
+.feature-card, .stat-card-large {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* Mejoras adicionales para usar mejor el espacio */
+
+/* Botones con mejor estilo */
+.btn {
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  display: inline-block;
+  text-align: center;
+  min-width: 140px;
+  margin: 8px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #06ac7a, #059669);
+  color: white;
+  box-shadow: 0 4px 12px rgba(6, 172, 122, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(6, 172, 122, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #06ac7a;
+  border: 2px solid #06ac7a;
+}
+
+.btn-outline:hover {
+  background: #06ac7a;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Espaciado mejorado para listas */
+ul {
+  margin-bottom: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+  padding-left: 8px;
+}
+
+/* Títulos con mejor espaciado */
+.hero-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+/* Cards con sombras suaves */
+.feature-card, .tip-card, .stat-card-large {
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card:hover, .tip-card:hover {
+  border-color: rgba(6, 172, 122, 0.2);
+}
+
+/* Espaciado más generoso en contenedores */
+.landing-app, .page-content {
+  padding: 32px 20px 60px;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive mejorado */
+@media (min-width: 769px) {
+  .landing-app, .page-content {
+    padding: 40px 5% 80px;
+  }
+  
+  .hero-title {
+    font-size: 48px;
+  }
+  
+  .hero-description {
+    font-size: 20px;
+    max-width: 800px;
+    margin: 0 auto 32px;
+  }
+  
+  .features-grid, .stats-grid-large {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 32px;
+  }
+  
+  .feature-card, .stat-card-large {
+    padding: 32px;
+  }
+  
+  .btn {
+    width: auto;
+    min-width: 200px;
+    display: inline-block;
+    margin: 8px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 28px;
+  }
+  
+  .section-title {
+    font-size: 24px;
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 280px;
+    margin: 8px auto;
+    display: block;
+  }
+}
+

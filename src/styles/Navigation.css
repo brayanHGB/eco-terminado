@@ -1,0 +1,275 @@
+/* Barra de navegación inferior fija */
+.main-navigation {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, #06ac7a, #059669);
+  color: white;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideInFromBottom 0.3s ease-out;
+}
+
+.nav-container {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 8px 16px 8px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Items de navegación */
+.nav-items {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 400px;
+  gap: 4px;
+}
+
+/* Elementos de navegación */
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 64px;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.nav-item:active, .nav-item.nav-clicked {
+  transform: translateY(-1px) scale(0.95);
+  transition: all 0.1s ease;
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: navItemPulse 0.3s ease-out;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  animation: activeIndicator 0.3s ease-out;
+}
+
+/* Iconos de navegación */
+.nav-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+/* Etiquetas de navegación */
+.nav-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Estilo especial para el botón de autenticación */
+.nav-item.auth-item {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.nav-item.auth-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 8px 12px;
+    gap: 16px;
+  }
+  
+  .nav-item {
+    padding: 8px 10px;
+    min-width: 56px;
+  }
+  
+  .nav-icon {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  
+  .nav-label {
+    font-size: 10px;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 769px) {
+  .main-navigation {
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  
+  .nav-container {
+    padding: 12px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .nav-items {
+    gap: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .nav-item {
+    padding: 12px 20px;
+    min-width: 90px;
+  }
+  
+  .nav-icon {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  
+  .nav-label {
+    font-size: 12px;
+  }
+}
+
+/* Navegación horizontal en móviles pequeños */
+@media (max-width: 480px) {
+  .nav-container {
+    justify-content: flex-start;
+    padding: 6px 8px;
+  }
+  
+  .nav-section {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .nav-section-title {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    margin: 0 4px 0 0;
+    font-size: 8px;
+  }
+  
+  .nav-items {
+    gap: 4px;
+  }
+  
+  .nav-item {
+    padding: 6px 8px;
+    min-width: 48px;
+  }
+  
+  .nav-icon {
+    font-size: 16px;
+    margin-bottom: 1px;
+  }
+  
+  .nav-label {
+    font-size: 9px;
+  }
+}
+
+/* Animaciones sutiles */
+@keyframes navItemPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes activeIndicator {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  100% {
+    width: 24px;
+    opacity: 1;
+  }
+}
+
+/* Transición suave para cambios de estado */
+.nav-item * {
+  transition: all 0.2s ease;
+}
+
+/* Mejora en hover para móviles */
+@media (hover: hover) {
+  .nav-item:hover .nav-icon {
+    transform: scale(1.1);
+  }
+  
+  .nav-item:hover .nav-label {
+    font-weight: 600;
+  }
+}
+
+/* Indicador de notificación (para futuras funcionalidades) */
+.nav-item .notification-badge {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #ff4444;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+/* Animación de entrada para la navegación */
+.main-navigation {
+  animation: slideInFromBottom 0.3s ease-out;
+}
+
+@keyframes slideInFromBottom {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Estados de focus para accesibilidad */
+.nav-item:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+.nav-item:focus:not(:focus-visible) {
+  box-shadow: none;
+}

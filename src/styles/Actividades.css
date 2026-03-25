@@ -1,0 +1,262 @@
+.page-header {
+          text-align: center;
+          margin-top: 30px;
+        }
+
+        .page-title {
+          font-size: 1.5rem;
+          font-weight: bold;
+          color: #111827;
+          margin-bottom: 0.5rem;
+        }
+
+        .page-description {
+          font-size: 1rem;
+          margin-top: 10px;
+          color: #6b7280;
+          line-height: 30px;
+        }
+
+        /* Tabs */
+        .tabs {
+          display: flex;
+          gap: 0.5rem;
+          margin-top: 30px;
+          border-bottom: 2px solid #e5e7eb;
+        }
+
+        .tab-btn {
+          flex: 1;
+          padding: 0.75rem 0.75rem;
+          background: none;
+          border: none;
+          border-bottom: 3px solid transparent;
+          cursor: pointer;
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: #6b7280;
+          transition: all 150ms ease-in-out;
+          margin-bottom: -2px;
+        }
+
+        .tab-btn:hover {
+          color: #059669;
+        }
+
+        .tab-btn.active {
+          color: #059669;
+          border-bottom-color: #059669;
+        }
+
+        /* Tab Content */
+        .tab-content {
+          display: none;
+        }
+
+        .tab-content.active {
+          display: block;
+        }
+
+        /* Form Card */
+        .form-card {
+          background: white;
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+          border: 1px solid #e5e7eb;
+          margin-bottom: 1.5rem;
+        }
+
+        .form-title {
+          font-size: 1.25rem;
+          font-weight: bold;
+          color: #111827;
+          margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+          margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+          display: block;
+          margin-bottom: 0.5rem;
+          font-weight: 500;
+          color: #111827;
+          font-size: 0.875rem;
+        }
+
+        .form-input,
+        .form-select {
+          width: 100%;
+          padding: 0.625rem 1rem;
+          font-size: 1rem;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.5rem;
+          transition: all 150ms ease-in-out;
+          font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+          outline: none;
+          border-color: #059669;
+          box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .input-with-unit {
+          position: relative;
+          display: flex;
+          align-items: center;
+        }
+
+        .input-with-unit .form-input {
+          padding-right: 4rem;
+        }
+
+        .unit-label {
+          position: absolute;
+          right: 1rem;
+          color: #6b7280;
+          font-weight: 600;
+          font-size: 0.875rem;
+          pointer-events: none;
+        }
+
+        .btn-primary {
+          width: 100%;
+          padding: 0.75rem 1.5rem;
+          background-color: #059669;
+          color: white;
+          border: none;
+          border-radius: 0.5rem;
+          font-size: 1rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 150ms ease-in-out;
+        }
+
+        .btn-primary:hover {
+          background-color: #047857;
+        }
+
+        /* Activities History */
+        .activities-history {
+          background: white;
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+          box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+          border: 1px solid #e5e7eb;
+        }
+
+        .history-title {
+          font-size: 1.25rem;
+          font-weight: bold;
+          color: #111827;
+          margin-bottom: 1.25rem;
+        }
+
+        .activities-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .activity-item {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          padding: 0.75rem;
+          background-color: #f9fafb;
+          border-radius: 0.5rem;
+          border: 1px solid #e5e7eb;
+          transition: all 150ms ease-in-out;
+        }
+
+        .activity-item:hover {
+          background-color: #f3f4f6;
+          border-color: #059669;
+        }
+
+        .activity-icon {
+          font-size: 1.5rem;
+        }
+
+        .activity-info {
+          flex: 1;
+        }
+
+        .activity-name {
+          font-weight: 600;
+          color: #111827;
+          font-size: 0.875rem;
+          margin-bottom: 0.125rem;
+        }
+
+        .activity-details {
+          font-size: 0.75rem;
+          color: #6b7280;
+        }
+
+        .activity-delete-btn {
+          background: none;
+          border: none;
+          color: #ef4444;
+          cursor: pointer;
+          font-weight: 600;
+          padding: 0.25rem 0.5rem;
+          border-radius: 0.25rem;
+          font-size: 0.875rem;
+          transition: all 150ms ease-in-out;
+        }
+
+        .activity-delete-btn:hover {
+          background-color: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Mensaje de autenticación requerida */
+        .auth-required {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 80vh;
+          padding: 20px;
+        }
+
+        .auth-message {
+          text-align: center;
+          background-color: white;
+          padding: 40px;
+          border-radius: 16px;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          max-width: 500px;
+        }
+
+        .auth-message h2 {
+          color: #333;
+          margin-bottom: 16px;
+          font-size: 28px;
+        }
+
+        .auth-message p {
+          color: #666;
+          margin-bottom: 12px;
+          font-size: 16px;
+          line-height: 1.6;
+        }
+
+        .auth-link-btn {
+          display: inline-block;
+          background-color: #06ac7a;
+          color: white;
+          padding: 12px 24px;
+          border-radius: 8px;
+          text-decoration: none;
+          font-weight: 600;
+          margin-top: 20px;
+          transition: background-color 0.3s ease;
+        }
+
+        .auth-link-btn:hover {
+          background-color: #059669;
+        }

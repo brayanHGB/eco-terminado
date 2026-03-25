@@ -1,0 +1,446 @@
+.profile-app {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color: var(--color-text-primary);
+	background-color: var(--color-background);
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Main Content */
+.profile-main {
+	min-height: calc(100vh - 73px);
+	background-color: var(--color-surface);
+	padding: var(--spacing-xl) var(--spacing-md) var(--spacing-2xl);
+}
+
+/* Profile Header */
+.profile-header {
+	background: white;
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-xl);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-lg);
+	align-items: center;
+	text-align: center;
+	margin-bottom: var(--spacing-2xl);
+}
+
+.profile-avatar {
+	width: 80px;
+	height: 80px;
+	background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-size: 2rem;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.profile-info {
+	flex: 1;
+}
+
+.profile-info h1 {
+	margin-bottom: var(--spacing-xs);
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.profile-info p {
+	margin: 0;
+	font-size: 0.9375rem;
+	color: var(--color-text-secondary);
+}
+
+.member-since {
+	color: var(--color-text-secondary);
+	margin-top: var(--spacing-sm);
+	font-size: 0.875rem;
+}
+
+/* Profile Stats */
+.profile-stats {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--spacing-lg);
+	margin-bottom: var(--spacing-2xl);
+}
+
+.stat-item {
+	background: white;
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-lg);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+	text-align: center;
+	transition: all var(--transition-base);
+}
+
+.stat-item:active {
+	transform: scale(0.98);
+}
+
+.stat-number {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--color-primary);
+	margin-bottom: var(--spacing-xs);
+}
+
+.stat-label {
+	font-size: 0.875rem;
+	color: var(--color-text-secondary);
+	margin: 0;
+	font-weight: 600;
+}
+
+/* Achievements Section */
+.achievements-section {
+	background: white;
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-xl);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+	margin-bottom: var(--spacing-2xl);
+}
+
+.achievements-section h2 {
+	margin-bottom: var(--spacing-lg);
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.achievements-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--spacing-md);
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+.achievement-badge {
+	background: #059669;
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-lg) var(--spacing-sm);
+	text-align: center;
+	transition: all var(--transition-base);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--spacing-sm);
+	min-height: 100px;
+}
+
+.achievement-badge:active {
+	transform: scale(0.95);
+}
+
+.achievement-icon {
+	font-size: 2rem;
+}
+
+.achievement-name {
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: black;
+	line-height: 1.2;
+}
+
+.achievement-badge.locked {
+	background: var(--color-surface);
+	border-color: var(--color-border);
+	opacity: 0.5;
+}
+
+.achievement-badge.locked .achievement-name {
+	color: var(--color-text-secondary);
+}
+
+/* Settings Section */
+.settings-section {
+	background: white;
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-xl);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+	margin-bottom: var(--spacing-2xl);
+}
+
+.settings-section h2 {
+	margin-bottom: var(--spacing-lg);
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.settings-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-md);
+}
+
+/* Form Styles */
+.form-group {
+	margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+	display: block;
+	margin-bottom: var(--spacing-sm);
+	font-weight: 500;
+	color: var(--color-text-primary);
+	font-size: 0.9375rem;
+}
+
+.form-input {
+	width: 100%;
+	padding: var(--spacing-sm) var(--spacing-md);
+	font-size: 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+	transition: all var(--transition-fast);
+	font-family: inherit;
+}
+
+.form-input:focus {
+	outline: none;
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+.form-input:disabled {
+	background-color: var(--color-surface);
+	color: var(--color-text-secondary);
+	cursor: not-allowed;
+}
+
+.checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+	cursor: pointer;
+	font-weight: 500;
+	color: var(--color-text-primary);
+}
+
+.checkbox-label input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	cursor: pointer;
+	accent-color: var(--color-primary);
+}
+
+/* Button */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--spacing-sm);
+	padding: var(--spacing-sm) var(--spacing-lg);
+	font-size: 1rem;
+	font-weight: 500;
+	border: none;
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	transition: all var(--transition-base);
+	text-decoration: none;
+	width: 100%;
+}
+
+.btn-primary {
+	background-color: var(--color-primary);
+	color: white;
+}
+
+.btn-primary:active {
+	transform: translateY(1px);
+}
+
+.btn-danger {
+	background-color: var(--color-danger);
+	color: white;
+}
+
+.btn-danger:active {
+	transform: translateY(1px);
+	background-color: #dc2626;
+}
+
+/* Danger Section */
+.danger-section {
+	background: white;
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-xl);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+	margin-bottom: var(--spacing-2xl);
+}
+
+.danger-section h2 {
+	margin-bottom: var(--spacing-lg);
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: black;
+}
+
+/* Friend Requests Section */
+.friend-requests-section {
+	background: white;
+	border-radius: var(--radius-lg);
+	padding: var(--spacing-xl);
+	box-shadow: var(--shadow-sm);
+	border: 1px solid var(--color-border);
+	margin-bottom: var(--spacing-2xl);
+}
+
+.friend-requests-section h2 {
+	margin-bottom: var(--spacing-lg);
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: #059669;
+}
+
+.friend-requests-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-md);
+}
+
+.friend-request-card {
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: var(--radius-md);
+	padding: var(--spacing-sm) var(--spacing-md);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spacing-sm);
+	transition: all var(--transition-base);
+	overflow: hidden;
+}
+
+.friend-request-card:active {
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-sm);
+}
+
+.friend-request-header {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-md);
+	width: 100%;
+}
+
+.friend-request-info {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-md);
+	flex: 1;
+}
+
+.friend-avatar {
+	width: 40px;
+	height: 40px;
+	background: linear-gradient(135deg, #059669, #10b981);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-weight: 700;
+	font-size: 0.9rem;
+	flex-shrink: 0;
+}
+
+.friend-details {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.friend-name {
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--color-text-primary);
+	margin: 0;
+	line-height: 1.1;
+}
+
+.friend-email {
+	font-size: 0.8rem;
+	color: var(--color-text-secondary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	margin: 0;
+}
+
+.friend-request-actions {
+	display: flex;
+	gap: 8px;
+	margin-left: 48px;
+	width: 100%;
+}
+
+.btn-accept,
+.btn-reject {
+	padding: 6px 14px;
+	border: none;
+	border-radius: 6px;
+	font-size: 0.85rem;
+	cursor: pointer;
+	transition: all var(--transition-base);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	flex: 1;
+	line-height: 1;
+}
+
+.btn-accept {
+	background-color: #059669;
+	color: white;
+}
+
+.btn-accept:hover:not(:disabled) {
+	background-color: #047857;
+	transform: scale(1.08);
+}
+
+.btn-accept:active:not(:disabled) {
+	transform: scale(0.92);
+}
+
+.btn-accept:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.btn-reject {
+	background-color: #ef4444;
+	color: white;
+}
+
+.btn-reject:hover:not(:disabled) {
+	background-color: #dc2626;
+	transform: scale(1.08);
+}
+
+.btn-reject:active:not(:disabled) {
+	transform: scale(0.92);
+}
+
+.btn-reject:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
